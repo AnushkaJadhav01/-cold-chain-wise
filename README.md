@@ -11,10 +11,13 @@
 [![TypeScript](https://img.shields.io/badge/TypeScript-Strict-3178c6?style=for-the-badge&logo=typescript&logoColor=white)](https://www.typescriptlang.org)
 [![Vite](https://img.shields.io/badge/Vite-Build-646cff?style=for-the-badge&logo=vite&logoColor=white)](https://vitejs.dev)
 [![Gemini](https://img.shields.io/badge/Google_Gemini-1.5_Flash-4285F4?style=for-the-badge&logo=googlecloud&logoColor=white)](https://ai.google.dev)
+[![Cognee](https://img.shields.io/badge/Memory_Layer-Cognee-6f42c1?style=for-the-badge)](https://www.cognee.ai)
 [![Flask](https://img.shields.io/badge/Flask-Backend-000000?style=for-the-badge&logo=flask&logoColor=white)](https://flask.palletsprojects.com)
 [![License](https://img.shields.io/badge/License-MIT-yellow?style=for-the-badge)](#license)
 
-[Live Prototype](https://cold-chain-wise-1.onrender.com) · [Features](#-key-features) · [Architecture](#-system-architecture) · [Tech Stack](#-technology-stack) · [Getting Started](#-getting-started) · [Roadmap](#-roadmap--future-architecture)
+Built for **[The Hangover Part AI: Where's My Context?](https://www.wemakedevs.org/hackathons/cognee)** — a WeMakeDevs × Cognee hackathon on giving AI agents persistent memory.
+
+[Live Prototype](https://cold-chain-wise-1.onrender.com) · [Features](#-key-features) · [Architecture](#-system-architecture) · [Memory Layer](#-persistent-memory-with-cognee) · [Tech Stack](#-technology-stack) · [Getting Started](#-getting-started) · [Roadmap](#-roadmap--future-architecture)
 
 </div>
 
@@ -101,6 +104,20 @@ Sequentially animated diagnostic steps (built with Framer Motion) that make the 
 
 </td>
 </tr>
+<tr>
+<td width="50%">
+
+### 🧬 Persistent Memory via Cognee
+Every shipment that passes through the diagnostic agent is written into a Cognee-backed memory store (`coldchain_shipments` dataset), so the system accumulates a durable history of shipments over time instead of forgetting each one immediately after scoring it.
+
+</td>
+<td width="50%">
+
+### 🧩 Memory-Ready Recall API
+`recall_similar_shipments()`, `improve_memory()`, and `forget_all()` are already implemented in the memory service — the groundwork for pulling past shipment history directly into Gemini's reasoning.
+
+</td>
+</tr>
 </table>
 
 <br>
@@ -125,12 +142,46 @@ This is what separates a *decision intelligence platform* from a *dashboard*: th
 
 ---
 
+## 🧬 Persistent Memory with Cognee
+
+Cold Chain Wise uses **[Cognee](https://www.cognee.ai)** as its memory layer — an open-source memory framework for AI agents — via a dedicated `MemoryService` (`backend/ai/memory_service.py`).
+
+**What's live right now:**
+
+Every time the diagnostic agent processes a shipment through `/run-agent`, `MemoryService.remember_shipment()` calls `cognee.remember()` and writes that shipment's full payload into a Cognee dataset named `coldchain_shipments`. This happens on **every single diagnostic run** — the system is continuously building a persistent record of shipment history instead of discarding each reading once it's scored.
+
+```python
+def remember_shipment(self, shipment):
+    asyncio.run(
+        cognee.remember(
+            data=json.dumps(shipment),
+            dataset_name="coldchain_shipments"
+        )
+    )
+```
+
+**Built into `MemoryService`, ready to extend:**
+
+The service also implements `recall_similar_shipments()` (via `cognee.recall()`), `improve_memory()` (via `cognee.improve()`), and `forget_all()` (via `cognee.forget()`) — the full read/refine/reset side of Cognee's memory API. These are implemented and functional, but not yet called from an active route: today, Gemini's diagnostic reasoning doesn't pull recalled shipment history into its prompt. That query-time recall loop — asking "have we seen a shipment like this before, and what happened?" — is the natural next step for this integration.
+
+| Cognee Operation | Method | Status |
+|---|---|---|
+| `cognee.remember()` | `remember_shipment()` | ✅ Live — called on every `/run-agent` diagnostic |
+| `cognee.recall()` | `recall_similar_shipments()` | 🟡 Implemented, not yet wired into a route |
+| `cognee.improve()` | `improve_memory()` | 🟡 Implemented, not yet wired into a route |
+| `cognee.forget()` | `forget_all()` | 🟡 Implemented, not yet wired into a route |
+
+<br>
+
+---
+
 ## 🏗️ System Architecture
 
 ```mermaid
 flowchart TD
     A[Frontend — React + TypeScript + Vite] -->|REST calls| B[Flask API Layer]
-    B --> C[Diagnostic Engine]
+    B --> C[Diagnostic Engine — services/logic.py]
+    C --> M[Cognee Memory — remember_shipment]
     C --> D[Risk Scoring Model]
     C --> E[Telemetry Aggregator]
     D --> F[Google Gemini 1.5 Flash]
@@ -163,14 +214,17 @@ sequenceDiagram
 
 ```mermaid
 flowchart LR
-    T[Live/Simulated Telemetry] --> R[Risk Analysis Engine]
+    T[Live/Simulated Telemetry] --> C[cognee.remember - shipment persisted]
+    T --> R[Risk Analysis Engine]
     R -->|risk >= 85%| G[Auto-Trigger Diagnostic Agent]
-    R -->|risk < 85%| M[Continue Monitoring]
+    R -->|risk < 85%| N[Continue Monitoring]
     G --> D[Deep Diagnostics: Compressor, Power, Cargo]
     D --> AI[Gemini 1.5 Flash Reasoning]
     AI --> REC[Recommendation Engine]
     REC --> UI[Dashboard Alert + Reroute Suggestion]
 ```
+
+> Note: `cognee.remember()` fires on every diagnostic run regardless of risk outcome — memory persistence and risk scoring happen in parallel, not conditionally.
 
 <br>
 
@@ -197,6 +251,7 @@ flowchart LR
 | **Flask + Flask-CORS** | REST API layer serving the frontend |
 | **Gunicorn** | Production WSGI server |
 | **google-generativeai** | Gemini 1.5 Flash SDK integration |
+| **cognee** | Persistent memory layer — shipment history storage via `cognee.remember()` |
 
 ### AI & Google Technologies
 
@@ -229,6 +284,8 @@ flowchart LR
 
 **Firebase Authentication** — chosen for fast, reliable email/password auth with minimal backend overhead, letting the project focus engineering effort on the diagnostic engine rather than reinventing session management.
 
+**Cognee** — chosen as the memory layer because cold chain risk isn't really a single-shipment problem: a route that failed once is a data point, a route that fails repeatedly is a pattern. Persisting every diagnostic through `cognee.remember()` means the platform is accumulating exactly the kind of longitudinal shipment data that a future recall-augmented reasoning step would need — see [Memory Layer](#-persistent-memory-with-cognee).
+
 <br>
 
 ---
@@ -254,26 +311,34 @@ Modeled against a mid-sized fleet of 100 trucks and $1.5B in annual throughput v
 
 ```
 cold-chain-wise/
-├── backend/                  # Flask API + Gemini diagnostic service
-│   ├── app.py                # Flask application entrypoint (gunicorn app:app)
-│   ├── requirements.txt      # Python dependencies
-│   └── ...                   # Diagnostic + risk-scoring service modules
+├── backend/
+│   ├── app.py                     # Flask entrypoint — /gemini-explain, /health, / routes
+│   ├── config.py                  # Env var loading (GOOGLE_API_KEY, Flask config)
+│   ├── gemini_service.py          # Gemini 1.5 Flash prompt + structured JSON parsing
+│   ├── requirements.txt           # Python dependencies
+│   ├── Dockerfile                 # Cloud Run container build
+│   ├── ai/
+│   │   └── memory_service.py      # Cognee integration: remember / recall / improve / forget
+│   ├── routes/
+│   │   └── agent.py                # /run-agent blueprint
+│   └── services/
+│       └── logic.py                # Diagnostic logic — calls memory_service + risk scoring
 │
-├── src/                       # React + TypeScript frontend
-│   ├── components/            # UI components (Shadcn-based)
-│   ├── pages/                 # Route-level views (Dashboard, Auth, etc.)
-│   ├── lib/                   # Firebase config, API client, utilities
-│   └── ...
+├── src/                            # React + TypeScript frontend
+│   ├── components/                 # AIAgent, WhatIfSimulator, InteractiveMap, RiskAnalysis, etc.
+│   ├── components/ui/              # Shadcn UI primitives
+│   ├── assets/                     # Images used in-app
+│   └── App.tsx
 │
-├── public/                    # Static assets
-├── data/                      # Simulation / seed data for demo shipments
-├── supabase/                  # Supabase config (where used for auxiliary data)
-├── aws/lambda/                # Serverless function(s) for auxiliary workloads
+├── aws/lambda/                     # riskPrediction.js — auxiliary Lambda function
+├── data/
+│   └── sampleShipments.json        # Demo/seed shipment data
+├── public/                         # Static assets, favicon, robots.txt
 │
-├── .env.example                # Environment variable template
-├── package.json                 # Frontend dependencies + scripts
-├── vite.config.ts                # Vite build configuration
-├── tailwind.config.ts             # Tailwind theme configuration
+├── .env.example                    # Environment variable template
+├── package.json                    # Frontend dependencies + scripts
+├── vite.config.ts                  # Vite build configuration
+├── tailwind.config.ts              # Tailwind theme configuration
 └── README.md
 ```
 
@@ -357,10 +422,13 @@ The following are **planned, not yet implemented** — documented here to be tra
 
 | Planned Capability | Description |
 |---|---|
-| **Conversational AI Assistant** | A natural-language interface layered on top of the existing diagnostic agent, letting operators ask direct questions about a route, shipment, or risk score instead of reading dashboard cards. |
-| **Persistent Memory Layer** | Long-term context retention across sessions, so the assistant can reference prior shipments and decisions rather than treating every query as stateless. Candidate approaches under evaluation include long-term contextual memory stores (e.g., **Recall**-style architectures) and knowledge-graph/semantic memory engines (e.g., **Cognee**-style architectures) used together — one for raw recall, one for structured relationships between entities like routes, hubs, and incidents. |
+| **Recall-Augmented Reasoning** | Wire `recall_similar_shipments()` into `gemini_service.py` so Gemini's diagnostic prompt is grounded in similar past shipments pulled from Cognee, not just the current reading in isolation. |
+| **Memory Maintenance Loop** | Schedule `improve_memory()` to periodically refine the `coldchain_shipments` dataset, and expose `forget_all()` behind an admin control for dataset resets during demos/testing. |
+| **Conversational AI Assistant** | A natural-language interface layered on top of the diagnostic agent, letting operators ask direct questions about a route, shipment, or risk score and get an answer grounded in Cognee-recalled history. |
 | **Explainability Layer** | Structured, auditable reasoning traces behind each Gemini-generated recommendation, beyond the current natural-language output. |
 | **Multi-stop Route Optimization** | Extending the current single-leg risk model to full multi-stop route planning. |
+
+> ⚠️ **Known gap:** `cognee` is not currently listed in `backend/requirements.txt`. A clean install (e.g. on Render) would fail to import it, and because `app.py` silently swallows that import error, `/run-agent` — the only Cognee-powered route — would be unavailable in that deployment. Add `cognee` to `requirements.txt` before relying on a fresh deploy to demonstrate this feature.
 
 <br>
 
