@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { HashRouter, Routes, Route, Navigate } from "react-router-dom";
+import { createHashRouter, RouterProvider, Navigate } from "react-router-dom";
 import { Toaster } from "@/components/ui/toaster";
 import { Toaster as Sonner } from "@/components/ui/sonner";
 import { TooltipProvider } from "@/components/ui/tooltip";
@@ -28,21 +28,22 @@ const App = () => {
         <AuthProvider>
           <Toaster />
           <Sonner />
-          <HashRouter>
-            <Routes>
-              {/* Landing Page - First thing users see */}
-              <Route path="/" element={<LandingPage />} />
-
-              {/* Auth Routes */}
-              <Route path="/login" element={<Login />} />
-              <Route path="/signup" element={<Signup />} />
-
-              {/* Dashboard - After login */}
-              <Route path="/dashboard" element={<Index />} />
-              <Route path="/demo" element={<Demo />} />
-              <Route path="*" element={<NotFound />} />
-            </Routes>
-          </HashRouter>
+          {
+            // Use a router with future flags to opt-in to v7 behaviors
+          }
+          <RouterProvider
+            router={createHashRouter(
+              [
+                { path: "/", element: <LandingPage /> },
+                { path: "/login", element: <Login /> },
+                { path: "/signup", element: <Signup /> },
+                { path: "/dashboard", element: <Index /> },
+                { path: "/demo", element: <Demo /> },
+                { path: "*", element: <NotFound /> },
+              ],
+              { future: { v7_startTransition: true, v7_relativeSplatPath: true } }
+            )}
+          />
         </AuthProvider>
       </TooltipProvider>
     </QueryClientProvider>

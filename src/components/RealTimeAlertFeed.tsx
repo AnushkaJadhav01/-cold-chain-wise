@@ -1,10 +1,8 @@
 import { useState, useEffect, useCallback } from "react";
 import { motion, AnimatePresence } from "framer-motion";
-import { Bell, AlertTriangle, Thermometer, Clock, Gauge, Shield } from "lucide-react";
-import { db } from "@/lib/firebase";
-import { ref, onValue, push, remove, serverTimestamp, query, limitToLast } from "firebase/database";
+import { Bell, Thermometer, Clock, Gauge, Shield } from "lucide-react";
 import { useAuth } from "@/contexts/AuthContext";
-import { toast } from "sonner";
+import { shouldUseDemoData } from "@/lib/auth";
 
 interface Alert {
   id: string;
@@ -72,46 +70,22 @@ const RealTimeAlertFeed = ({ simulationActive }: Props) => {
     };
 
     // Demo/bypass mode: just update local state directly
-    if (!user || user.uid === "demo-user-001") {
+    if (shouldUseDemoData(user)) {
       setAlerts(prev => [newAlert, ...prev].slice(0, 10));
       return;
     }
 
-    try {
-      const alertsRef = ref(db, `alerts/${user.uid}`);
-      await push(alertsRef, {
-        type: template.type,
-        severity: template.severity,
-        message: template.message,
-        location,
-        timestamp,
-        created_at: serverTimestamp(),
-      });
-    } catch (e) {
-      console.error("Failed to push alert", e);
-    }
+    setAlerts(prev => [newAlert, ...prev].slice(0, 10));
   }, [user, simulationActive]);
 
   // Listen for alerts from Firebase (skip in demo mode)
   useEffect(() => {
-    if (!user || user.uid === "demo-user-001") return;
+    if (!user || shouldUseDemoData(user)) {
+      setAlerts([]);
+      return;
+    }
 
-    const alertsRef = query(ref(db, `alerts/${user.uid}`), limitToLast(10));
-    
-    const unsubscribe = onValue(alertsRef, (snapshot) => {
-      const data = snapshot.val();
-      if (data) {
-        const loadedAlerts: Alert[] = Object.entries(data).map(([id, value]: [string, unknown]) => ({
-          id,
-          ...(value as Omit<Alert, "id">),
-        })).sort((a, b) => b.created_at - a.created_at);
-        setAlerts(loadedAlerts);
-      } else {
-        setAlerts([]);
-      }
-    });
-
-    return () => unsubscribe();
+    setAlerts([]);
   }, [user]);
 
   // Handle simulation logic

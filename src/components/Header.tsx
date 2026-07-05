@@ -1,5 +1,6 @@
 import { Snowflake, Activity, Cpu, LogOut } from "lucide-react";
 import { motion } from "framer-motion";
+import { useNavigate } from "react-router-dom";
 import { useAuth } from "@/contexts/AuthContext";
 import { auth } from "@/lib/firebase";
 import { signOut } from "firebase/auth";
@@ -8,11 +9,13 @@ import { toast } from "sonner";
 
 const Header = () => {
   const { user } = useAuth();
+  const navigate = useNavigate();
 
   const handleLogout = async () => {
     try {
       await signOut(auth);
       toast.success("Successfully logged out");
+      navigate("/");
     } catch (error) {
       toast.error("Logout failed");
     }
@@ -69,4 +72,3 @@ const Header = () => {
 };
 
 export default Header;
-

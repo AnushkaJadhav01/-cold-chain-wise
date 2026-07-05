@@ -1,9 +1,10 @@
 import random
-
+from ai.memory_service import memory_service
 def analyze_data(data):
     if not data:
         data = {}
-        
+    
+    memory_service.remember_shipment(data)
     temp = data.get("temperature", 0)
     humidity = data.get("humidity", 0)
     device = data.get("device_id", "UNKNOWN_DEVICE")

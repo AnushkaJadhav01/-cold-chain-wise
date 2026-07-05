@@ -1,10 +1,9 @@
 import { useState, useEffect } from "react";
-import { db, auth } from "@/lib/firebase";
-import { ref, onValue, push, remove, serverTimestamp } from "firebase/database";
 import { MapPin, Trash2, Eye, Calendar, Package } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { toast } from "sonner";
 import { useAuth } from "@/contexts/AuthContext";
+import { shouldUseDemoData } from "@/lib/auth";
 
 interface DeliveryPlan {
   id: string;
@@ -39,48 +38,48 @@ const SavedDeliveryPlans = ({ currentConfig, optimized }: SavedDeliveryPlansProp
       return;
     }
 
-    setLoading(true);
-    const plansRef = ref(db, `plans/${user.uid}`);
-    
-    const unsubscribe = onValue(plansRef, (snapshot) => {
-      const data = snapshot.val();
-      if (data) {
-        const loadedPlans: DeliveryPlan[] = Object.entries(data).map(([id, value]: [string, any]) => ({
-          id,
-          ...value,
-        })).sort((a, b) => b.created_at - a.created_at);
-        setPlans(loadedPlans);
-      } else {
-        setPlans([]);
-      }
+    if (shouldUseDemoData(user)) {
+      const saved = sessionStorage.getItem("demo_plans");
+      const loadedPlans = saved ? JSON.parse(saved) : [];
+      setPlans(loadedPlans);
       setLoading(false);
-    }, (error) => {
-      toast.error("Failed to load plans");
-      setLoading(false);
-    });
+      return;
+    }
 
-    return () => unsubscribe();
+    setLoading(true);
+    setPlans([]);
+    setLoading(false);
   }, [user]);
 
   const savePlan = async () => {
     if (!user || !currentConfig) return;
-    
+
     const name = `${currentConfig.depot} → ${currentConfig.deliveries.join(", ")}`;
     const spoilage = Math.round(Math.random() * 8 + 4);
-    
+
     try {
-      const plansRef = ref(db, `plans/${user.uid}`);
-      await push(plansRef, {
-        route_name: name,
-        depot: currentConfig.depot,
-        deliveries: currentConfig.deliveries,
-        product: currentConfig.product,
-        temp_requirement: currentConfig.temp,
-        priority: currentConfig.priority,
-        spoilage_risk: spoilage,
-        created_at: serverTimestamp(),
-      });
-      toast.success("Delivery plan saved!");
+      if (shouldUseDemoData(user)) {
+        const previous = sessionStorage.getItem("demo_plans");
+        const parsed = previous ? JSON.parse(previous) : [];
+        const newPlan = {
+          id: `demo-${Date.now()}`,
+          route_name: name,
+          depot: currentConfig.depot,
+          deliveries: currentConfig.deliveries,
+          product: currentConfig.product,
+          temp_requirement: currentConfig.temp,
+          priority: currentConfig.priority,
+          spoilage_risk: spoilage,
+          created_at: Date.now(),
+        };
+        const updated = [newPlan, ...parsed].slice(0, 8);
+        sessionStorage.setItem("demo_plans", JSON.stringify(updated));
+        setPlans(updated);
+        toast.success("Delivery plan saved!");
+        return;
+      }
+
+      toast.error("Saving plans is only available in demo mode.");
     } catch (error) {
       toast.error("Failed to save plan");
     }
@@ -89,9 +88,16 @@ const SavedDeliveryPlans = ({ currentConfig, optimized }: SavedDeliveryPlansProp
   const deletePlan = async (id: string) => {
     if (!user) return;
     try {
-      await remove(ref(db, `plans/${user.uid}/${id}`));
-      toast.success("Plan deleted");
-      if (selectedPlan?.id === id) setSelectedPlan(null);
+      if (shouldUseDemoData(user)) {
+        const updated = plans.filter((plan) => plan.id !== id);
+        sessionStorage.setItem("demo_plans", JSON.stringify(updated));
+        setPlans(updated);
+        toast.success("Plan deleted");
+        if (selectedPlan?.id === id) setSelectedPlan(null);
+        return;
+      }
+
+      toast.error("Deleting plans is only available in demo mode.");
     } catch (error) {
       toast.error("Failed to delete plan");
     }

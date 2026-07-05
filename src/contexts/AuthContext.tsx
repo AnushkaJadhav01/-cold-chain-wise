@@ -1,12 +1,13 @@
 import React, { createContext, useContext, useEffect, useState } from "react";
 import { onAuthStateChanged, User } from "firebase/auth";
 import { auth } from "../lib/firebase";
+import { DEMO_USER_EMAIL, DEMO_USER_NAME, DEMO_USER_UID } from "../lib/auth";
 
 // A fake user object for bypass/demo mode so all components work without Firebase auth
 const DEMO_USER = {
-  uid: "demo-user-001",
-  email: "demo@cold-chain-wise.com",
-  displayName: "Demo User",
+  uid: DEMO_USER_UID,
+  email: DEMO_USER_EMAIL,
+  displayName: DEMO_USER_NAME,
 } as unknown as User;
 
 interface AuthContextType {
