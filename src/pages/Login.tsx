@@ -51,7 +51,7 @@ const Login = () => {
       {/* Left — Hero image panel */}
       <div className="hidden lg:flex lg:w-[55%] relative overflow-hidden">
         <img
-          src="/hero_truck.png"
+          src={`${import.meta.env.BASE_URL}hero_truck.png`}
           alt="Cold chain logistics"
           className="absolute inset-0 w-full h-full object-cover"
         />

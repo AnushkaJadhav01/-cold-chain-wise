@@ -209,7 +209,7 @@ function Hero() {
         className="absolute inset-0"
       >
         <img
-          src="/hero_truck.png"
+          src={`${import.meta.env.BASE_URL}hero_truck.png`}
           alt="Refrigerated fleet truck on highway"
           className="w-full h-full object-cover object-center"
         />
