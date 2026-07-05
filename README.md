@@ -1,251 +1,304 @@
 <div align="center">
 
-# 🧊 Cold Chain Wise — GAT-RL Intelligence Platform
+# 🚛 Cold Chain Wise
 
-### *AI-Powered Cold Chain Logistics Optimization for Last-Mile & Long-Haul Delivery*
+### AI-Powered Decision Intelligence Platform for Cold Chain Logistics
 
-[![Live Demo](https://img.shields.io/badge/🚀_Live_Demo-GitHub_Pages-3B82F6?style=for-the-badge)](https://anushkajadhav01.github.io/-cold-chain-wise/)
-[![Backend API](https://img.shields.io/badge/🔗_Backend_API-Render-00C853?style=for-the-badge)](https://cold-chain-wise.onrender.com)
-[![GitHub](https://img.shields.io/badge/GitHub-Source_Code-1F2937?style=for-the-badge&logo=github)](https://github.com/AnushkaJadhav01/-cold-chain-wise)
-[![React](https://img.shields.io/badge/React_18-TypeScript-61DAFB?style=for-the-badge&logo=react)](https://react.dev/)
-[![Python](https://img.shields.io/badge/Python-Flask_Backend-3776AB?style=for-the-badge&logo=python)](https://flask.palletsprojects.com/)
-[![Gemini AI](https://img.shields.io/badge/Google-Gemini_1.5_Flash-EA4335?style=for-the-badge&logo=google)](https://aistudio.google.com/)
+**GAT-RL Engine · Real-Time Risk Diagnostics · Gemini-Native Reasoning**
 
----
+[![Live Demo](https://img.shields.io/badge/Live_Demo-Online-2ea44f?style=for-the-badge&logo=render&logoColor=white)](https://cold-chain-wise-1.onrender.com)
+[![React](https://img.shields.io/badge/React-18-149eca?style=for-the-badge&logo=react&logoColor=white)](https://react.dev)
+[![TypeScript](https://img.shields.io/badge/TypeScript-Strict-3178c6?style=for-the-badge&logo=typescript&logoColor=white)](https://www.typescriptlang.org)
+[![Vite](https://img.shields.io/badge/Vite-Build-646cff?style=for-the-badge&logo=vite&logoColor=white)](https://vitejs.dev)
+[![Gemini](https://img.shields.io/badge/Google_Gemini-1.5_Flash-4285F4?style=for-the-badge&logo=googlecloud&logoColor=white)](https://ai.google.dev)
+[![Flask](https://img.shields.io/badge/Flask-Backend-000000?style=for-the-badge&logo=flask&logoColor=white)](https://flask.palletsprojects.com)
+[![License](https://img.shields.io/badge/License-MIT-yellow?style=for-the-badge)](#license)
 
-**Cold Chain Wise** is a production-grade, AI-driven logistics intelligence platform that uses **Graph Attention Networks + Reinforcement Learning (GAT-RL)** to autonomously optimize temperature-controlled supply chains — preventing spoilage of life-saving medicines, vaccines, and fresh produce before it happens.
-
-> 🌍 **Built to solve the $35B cold chain crisis**: Over 40% of perishable goods in developing nations are lost annually due to temperature excursions, inefficient routing, and lack of real-time visibility. Cold Chain Wise directly addresses this by combining predictive AI, real-time telemetry, and autonomous decision-making into a single unified command center.
+[Live Prototype](https://cold-chain-wise-1.onrender.com) · [Features](#-key-features) · [Architecture](#-system-architecture) · [Tech Stack](#-technology-stack) · [Getting Started](#-getting-started) · [Roadmap](#-roadmap--future-architecture)
 
 </div>
 
----
+<br>
 
-## 🎯 Problem–Solution Alignment
+<div align="center">
+<img src="https://github.com/AnushkaJadhav01/-cold-chain-wise/raw/main/hero_illustration_1774798568807.png" alt="Cold Chain Wise Dashboard" width="85%">
+</div>
 
-### The Problem: Cold Chain Logistics Is Broken
-
-The global cold chain industry loses **$750B+ annually** in spoiled goods. The core challenges are:
-
-| Challenge | Impact | How Cold Chain Wise Solves It |
-|:---|:---|:---|
-| **Temperature Excursions** | 30-40% of perishables spoil in transit | Real-time subsurface temperature telemetry with **45-minute pre-breach alerts** |
-| **Inefficient Routing** | Excess fuel burn, delayed deliveries | **GAT-RL multi-depot optimization** finds routes static solvers miss |
-| **No Real-Time Visibility** | Fleet managers react, not predict | Live intelligence map with animated truck tracking across India |
-| **Manual Decision Making** | Slow response to equipment failures | **Autonomous AI Agent** (Gemini 1.5 Flash) provides instant recommendations |
-| **Data Silos** | Temperature, GPS, cargo data disconnected | Unified KPI dashboard synthesizing 7+ real-time metrics |
-| **Last-Mile Spoilage** | Final delivery leg causes most waste | Multi-stop delivery planner with per-segment temperature corridor analysis |
-| **Regulatory Compliance** | Pharma shipments need audit trails | Complete telemetry logging with timestamp and temperature chain-of-custody |
-
-### Why This Solution Is a Perfect Fit
-
-Cold Chain Wise was **designed from the ground up** to address the exact pain points in temperature-sensitive logistics:
-
-1. **Predictive, Not Reactive** — The GAT-RL engine predicts spoilage risk **before** it happens, giving fleet managers a 45-minute window to intervene. This is not a monitoring tool; it is an **autonomous decision-support system**.
-
-2. **Graph-Based Intelligence** — Unlike traditional route optimizers that treat stops independently, our Graph Attention Network models the **relational dependencies** between route segments. A temperature spike on leg A affects the spoilage probability on leg B — and our model captures this.
-
-3. **End-to-End Coverage** — From the cold storage depot to the last-mile delivery point, every segment of the journey is monitored, optimized, and protected. The platform handles **multi-depot, multi-vehicle, multi-product** scenarios simultaneously.
-
-4. **AI-Powered Emergency Response** — When risk scores exceed 85%, Google Gemini 1.5 Flash automatically generates:
-   - Natural-language root cause analysis (*"Compressor efficiency dropped 12% — pre-cooling failure likely"*)
-   - Emergency rerouting to the nearest Tier-1 cold hub with precise ETA
-   - Cargo integrity assessment with backup power status
-
-5. **Built for Scale** — The architecture mirrors production SaaS platforms: React Query for data sync, Firebase for enterprise auth, Gunicorn for backend concurrency, Docker for deployment portability.
+<br>
 
 ---
 
-## 📈 Quantified Business Impact
+## 📌 Overview
 
-Based on a controlled simulation of a mid-sized Indian fleet (100 refrigerated trucks):
+**Cold Chain Wise** (engine name: **GAT-RL**) is an AI-driven logistics decision-intelligence platform built to eliminate vaccine and food spoilage across cold chain networks through real-time autonomous diagnostics, predictive risk modeling, and Gemini-powered reasoning.
 
-| Metric | Result | Mechanism |
-|:---|:---|:---|
-| 🟢 **Spoilage Reduction** | **37.2%** less waste | Predictive pre-alerts 45 min before thermal breach |
-| ⛽ **Fuel Savings** | **12.8%** lower costs | AI multi-stop route optimization eliminates redundant legs |
-| ⏱️ **Delivery Efficiency** | **+23.5%** on-time rate | Dynamic re-routing around traffic/weather disruptions |
-| 🌿 **Carbon Reduction** | **18.4%** fewer emissions | Shorter, smarter routes = fewer km driven |
-| 🤖 **AI Confidence** | **94.7%** prediction accuracy | Validated against 6-month synthetic telemetry dataset |
-| 🍎 **Food Saved (Monthly)** | **12,480 kg+** | Prevented spoilage across active delivery routes |
-| 💊 **Pharma Compliance** | **99.2%** temperature adherence | Continuous monitoring with sub-minute granularity |
-| 💰 **Total Financial Gain** | **$105M+ / Year** | On a $1.5B throughput fleet |
+Cold chains are one of the most fragile parts of global logistics — a single compressor failure, a two-hour delay, or an unmonitored temperature drift can spoil a shipment worth tens of thousands of dollars, or worse, compromise vaccine efficacy. Cold Chain Wise treats this as a **decision problem, not just a monitoring problem**: instead of only reporting that a shipment is at risk, it reasons about *why*, quantifies *how much*, and recommends *what to do next* — in natural language, in real time.
 
-*Assumptions: $1.5B annual throughput, $50k avg shipment value, 5 FTE monitoring staff at $60k/year.*
+This is not a static monitoring dashboard. It is a decision-support system where an AI agent actively watches every shipment in the simulation, triggers itself when risk crosses a threshold, and produces human-readable diagnostic reasoning grounded in the underlying telemetry.
+
+> **Why this matters:** A mid-sized cold chain fleet operating without predictive intelligence loses an estimated 5% of shipment value annually to spoilage. Cold Chain Wise's modeling shows this can be cut dramatically through earlier detection and automated rerouting — see [Business Impact](#-quantified-business-impact) below.
+
+<br>
 
 ---
 
-## 🧠 How the AI Works
+## ✨ Key Features
 
-### GAT-RL Engine (Core Intelligence)
+<table>
+<tr>
+<td width="50%">
 
-The platform's brain is a **Graph Attention Network + Reinforcement Learning** model that treats every route as a directed graph — depots and delivery nodes are vertices, transit legs are edges weighted by real-time signals (temperature telemetry, traffic density, humidity, distance, cargo sensitivity).
+### 🧠 Autonomous AI Diagnostic Agent
+Real-time reasoning engine powered by Google Gemini 1.5 Flash. Continuously evaluates shipment risk and auto-triggers full diagnostics the moment risk exceeds **85%**, without requiring a human to ask.
 
+</td>
+<td width="50%">
+
+### 🎛️ What-If Simulator (Digital Twin)
+Interactive sliders let operators simulate hypothetical transit conditions — delay duration, temperature deviation, distance remaining — and receive an instant, model-backed risk score before committing to a routing decision.
+
+</td>
+</tr>
+<tr>
+<td width="50%">
+
+### 🌡️ Live Telemetry Simulation
+Real-time tracking of temperature, humidity, and transit progress across simulated global shipment routes, rendered on an interactive map layer.
+
+</td>
+<td width="50%">
+
+### 🔀 Dynamic Rerouting Recommendations
+When a shipment is flagged as high-risk, the agent identifies the nearest Tier-1 cold storage hub and produces an emergency reroute recommendation with an estimated time of arrival.
+
+</td>
+</tr>
+<tr>
+<td width="50%">
+
+### 🩺 Deep Equipment Diagnostics
+Goes beyond ambient temperature — evaluates compressor efficiency, backup power status, and cargo integrity signals to build a fuller picture of shipment health.
+
+</td>
+<td width="50%">
+
+### 🔐 Secure Authentication
+Firebase-backed email/password authentication with session handling, plus a developer bypass mode for fast local testing and demos.
+
+</td>
+</tr>
+<tr>
+<td width="50%">
+
+### 📊 Predictive Spoilage Modeling
+A risk-scoring engine that estimates spoilage probability from live and simulated telemetry inputs, forming the basis for every alert and recommendation the platform surfaces.
+
+</td>
+<td width="50%">
+
+### 🖥️ Premium Streaming UI
+Sequentially animated diagnostic steps (built with Framer Motion) that make the AI's reasoning process visible as it happens, instead of dumping a result all at once.
+
+</td>
+</tr>
+</table>
+
+<br>
+
+---
+
+## 🧠 The AI Agent: How Reasoning Actually Happens
+
+At the core of Cold Chain Wise is an **autonomous diagnostic agent** — not a chatbot bolted onto a dashboard, but a background process that watches every active shipment.
+
+**How it behaves:**
+
+1. **Continuous evaluation** — every simulated shipment is scored against a spoilage-risk model on an ongoing basis.
+2. **Auto-triggering** — if a shipment's computed risk exceeds the **85% threshold**, the agent activates without a human prompting it.
+3. **Multi-signal diagnosis** — it pulls together temperature/humidity telemetry, compressor health, backup power state, and cargo integrity signals into a single diagnostic pass.
+4. **Gemini-generated reasoning** — the diagnostic output is passed to **Google Gemini 1.5 Flash**, which converts the raw signal into a natural-language explanation an operator can act on immediately, rather than a wall of numbers.
+5. **Actionable recommendation** — the response includes a concrete next step: reroute to the nearest Tier-1 cold hub, flag for manual inspection, or continue monitoring.
+
+This is what separates a *decision intelligence platform* from a *dashboard*: the system doesn't stop at "temperature is high" — it explains the likely cause, quantifies the risk, and tells you what to do about it.
+
+<br>
+
+---
+
+## 🏗️ System Architecture
+
+```mermaid
+flowchart TD
+    A[Frontend — React + TypeScript + Vite] -->|REST calls| B[Flask API Layer]
+    B --> C[Diagnostic Engine]
+    C --> D[Risk Scoring Model]
+    C --> E[Telemetry Aggregator]
+    D --> F[Google Gemini 1.5 Flash]
+    E --> F
+    F --> G[Natural-Language Reasoning + Recommendation]
+    G --> B
+    B -->|JSON response| A
+    A --> H[Firebase Auth]
+    A --> I[Interactive Map + Charts]
 ```
-                    ┌──────────────────────────────────────────┐
-                    │          GAT-RL Decision Engine            │
-                    │                                            │
-   Real-Time       │  ┌─────────┐     ┌────────────────────┐   │
-   Telemetry  ───► │  │   GAT   │────►│  RL Policy Network  │──►│── Optimal Route
-   (temp, GPS,     │  │ (Attend)│     │  (Multi-Objective)  │   │   + Risk Score
-    humidity)      │  └─────────┘     └────────────────────┘   │
-                    │       ▲                    │               │
-                    │       │         ┌──────────▼─────────┐   │
-                    │       └─────────│  Reward Function    │   │
-                    │                 │  min(spoilage+fuel) │   │
-                    │                 └────────────────────┘   │
-                    └──────────────────────────────────────────┘
+
+### Authentication Flow
+
+```mermaid
+sequenceDiagram
+    participant U as User
+    participant F as Frontend (React)
+    participant Auth as Firebase Auth
+    participant API as Flask Backend
+
+    U->>F: Enter credentials
+    F->>Auth: signInWithEmailAndPassword()
+    Auth-->>F: ID Token
+    F->>API: Authenticated request (token)
+    API-->>F: Authorized response
+    F-->>U: Render dashboard
 ```
 
-- **GAT (Graph Attention Network)**: Learns which route segments carry the highest spoilage risk by attending to edge features — not just point telemetry, but *relational* risk propagation across the entire supply chain graph.
-- **RL (Reinforcement Learning)**: Continuously rewarded for minimizing spoilage probability and fuel consumption simultaneously. The agent discovers non-obvious optimal routes that static VRP solvers miss.
-- **Digital Twin Simulator**: A what-if engine lets fleet managers test hypothetical delay/temperature scenarios and see the predicted risk score before committing to a route change.
+### Diagnostic Request Flow
 
-### Google Gemini 1.5 Flash Integration
-When a shipment's composite risk score crosses **85%**, the **Autonomous AI Agent** activates automatically:
-1. Generates natural-language reasoning for the anomaly
-2. Recommends emergency rerouting to the nearest cold hub with precise ETA
-3. Provides cargo integrity assessment and backup power status in plain English
-4. All responses are logged for audit compliance
+```mermaid
+flowchart LR
+    T[Live/Simulated Telemetry] --> R[Risk Analysis Engine]
+    R -->|risk >= 85%| G[Auto-Trigger Diagnostic Agent]
+    R -->|risk < 85%| M[Continue Monitoring]
+    G --> D[Deep Diagnostics: Compressor, Power, Cargo]
+    D --> AI[Gemini 1.5 Flash Reasoning]
+    AI --> REC[Recommendation Engine]
+    REC --> UI[Dashboard Alert + Reroute Suggestion]
+```
 
----
-
-## ✨ Platform Features
-
-### 🎬 Cinematic 3D Landing Experience
-- **Full-screen cinematic hero** with a dynamically lit 3D cold chain truck scene
-- Smooth parallax entry animations powered by Framer Motion
-- Clear call-to-action flow: **Landing → Login → Dashboard**
-
-### 🗺️ Live Intelligence Map
-- **CartoDB dark tile map** centered on India at zoom 6 — every state border and highway visible
-- **Animated truck markers** (white truck SVG on blue circle) pulse-move along their routes in real time
-- **Alert pulse rings** (CSS keyframe scale 1→2.5, red) highlight trucks with temperature anomalies
-- **Cyan animated routes** (dashArray 8,4 with `stroke-dashoffset` animation) show live data flow depot → delivery
-- **Purple star depot markers** for distribution hubs
-- **Floating info card** on marker click: cargo type, temp, ETA, route progress bar, spoilage risk %
-
-### 📊 KPI Dashboard Strip
-7 metric cards, each with:
-- Unique colored icon badge (green = growth, amber = energy, blue = efficiency, purple = AI, cyan = cold chain)
-- **800ms count-up animation** from 0 → live value on mount (requestAnimationFrame easing)
-- **Recharts sparkline** showing trend over last 15 data points
-- Delta badge (↑+2.4%) with color-coded background
-
-### 🚛 Fleet Telemetry List
-Compact per-vehicle row: truck ID · animated status dot · real-time temperature gauge (SVG arc, green→amber→red) · ETA · spoilage risk %
-
-### 📦 AI Delivery Planner
-- Depot selector (16 Indian cities) + multi-stop delivery configuration
-- Product type + temperature requirement input
-- "Optimize with AI" triggers the GAT-RL backend, returns the optimal multi-stop sequence
-- **Animated route card** shows ordered stops with distance, ETA, and temp corridor
-
-### 🔔 Real-Time Alert Feed
-- Live scrolling notification stream — thermal breaches, compressor alerts, delay warnings
-- Each alert color-coded by severity with timestamp and truck ID
-
-### 📉 Performance Analytics
-- Before vs After comparison (traditional routing vs. GAT-RL)
-- Recharts line + bar charts with animated entry
-- Historical spoilage rate trend visualization
-
-### 🔐 Authentication System
-- Firebase Email/Password auth — full sign-up / login / logout flow
-- Developer bypass mode for instant demo access (no sign-up required)
+<br>
 
 ---
 
 ## 🛠️ Technology Stack
 
 ### Frontend
-| Layer | Technology |
-|:---|:---|
-| Framework | React 18 + TypeScript (strict mode) |
-| Bundler | Vite 5 + SWC (fastest HMR in class) |
-| Styling | Tailwind CSS 3 + Shadcn UI component library |
-| Animation | Framer Motion 12 + CSS keyframes |
-| Charts | Recharts 2 — sparklines, line, bar, radial |
-| Map | React Leaflet + CartoDB Positron Dark tiles |
-| Auth | Firebase v12 — Email/Password + JWT |
-| State | TanStack React Query v5 |
-| Routing | React Router DOM v6 (HashRouter for SPA compatibility) |
-| Icons | Lucide React |
+
+| Technology | Purpose |
+|---|---|
+| **React 18** | Component architecture and UI state management |
+| **TypeScript** | Type safety across the entire frontend codebase |
+| **Vite** | Fast dev server and optimized production build |
+| **Tailwind CSS** | Utility-first styling system |
+| **Shadcn UI** | Accessible, composable component primitives |
+| **Framer Motion** | Diagnostic step animation and micro-interactions |
 
 ### Backend
-| Layer | Technology |
-|:---|:---|
-| Language | Python 3.12 |
-| Framework | Flask + Flask-CORS + Gunicorn |
-| AI Service | Google Gemini 1.5 Flash (`google-generativeai`) |
-| Logic | Custom GAT-RL heuristic engine (services layer) |
-| Container | Docker (production-ready Dockerfile) |
-| Deploy | Render Web Service |
 
-### Infrastructure
-| Concern | Solution |
-|:---|:---|
-| Frontend hosting | GitHub Pages (auto-deploy via GitHub Actions on every push to `main`) |
-| Backend hosting | Render Web Service (Python Flask API) |
-| CI/CD | GitHub Actions — build + deploy on every push to `main` |
-| Environment config | `.env` (Vite) + `.env` (Python backend) — never committed |
+| Technology | Purpose |
+|---|---|
+| **Python 3.12** | Core backend runtime |
+| **Flask + Flask-CORS** | REST API layer serving the frontend |
+| **Gunicorn** | Production WSGI server |
+| **google-generativeai** | Gemini 1.5 Flash SDK integration |
+
+### AI & Google Technologies
+
+| Technology | Purpose |
+|---|---|
+| **Google Gemini 1.5 Flash** | Natural-language diagnostic reasoning and recommendations |
+| **Google AI Studio** | API key provisioning and prompt iteration/testing |
+| **Prompt Engineering** | Structured prompts that ground Gemini's output in real telemetry values rather than free-form guessing |
+
+### Auth, Deployment & Infra
+
+| Technology | Purpose |
+|---|---|
+| **Firebase Authentication** | Email/password login and session management |
+| **Firebase Realtime Database** | Shipment/session state where applicable |
+| **Render** | Hosting for both the static frontend and the Flask backend |
+| **Google Cloud Run** | Alternate containerized deployment target for the backend |
+
+<br>
 
 ---
 
-## 🏗️ Architecture
+## 🔍 Google Technologies Powering Cold Chain Wise
+
+**Google Gemini 1.5 Flash** — chosen for its low-latency inference, which matters directly here: the diagnostic agent needs to reason and respond fast enough to feel real-time inside an operator-facing dashboard, not after a multi-second delay that breaks the "AI-at-work" experience the UI is built around.
+
+**Google AI Studio** — used for provisioning the Gemini API key and iterating on the diagnostic prompt structure before wiring it into the Flask backend.
+
+**Prompt Engineering** — the diagnostic prompts are deliberately structured to inject the actual telemetry values (temperature deltas, compressor status, distance-to-hub) directly into context, so Gemini's output is grounded in the specific shipment rather than generic advice.
+
+**Firebase Authentication** — chosen for fast, reliable email/password auth with minimal backend overhead, letting the project focus engineering effort on the diagnostic engine rather than reinventing session management.
+
+<br>
+
+---
+
+## 📈 Quantified Business Impact
+
+Modeled against a mid-sized fleet of 100 trucks and $1.5B in annual throughput value:
+
+| Metric | Annual Estimate | Core Logic |
+|---|---|---|
+| **Operational Efficiency** | **8,320 hours saved** | 80% automation of manual shipment monitoring labor |
+| **Direct Cost Reduction** | **$45,000,000** | 60% reduction against a 5% baseline spoilage rate |
+| **Revenue Recovery** | **$60,000,000** | 40% improvement in critical-event survival (shipments saved via early intervention) |
+| **Total Financial Gain** | **$105M+ / year** | Combined savings from waste reduction and recovery |
+
+> Assumptions: $1.5B annual throughput value, $50K average shipment value, 5 FTE monitoring staff baseline. These are illustrative model outputs based on the platform's assumptions, not audited financial figures.
+
+<br>
+
+---
+
+## 📂 Project Structure
 
 ```
-┌─────────────────────────────────────────────────────────┐
-│                    BROWSER (React 18)                    │
-│                                                          │
-│  ┌─────────────────────────────────────────────────────┐ │
-│  │  🎬 Cinematic 3D Landing Page (first impression)   │ │
-│  │       ↓ "Launch Command Center"                     │ │
-│  │  🔐 Firebase Login / Signup                         │ │
-│  │       ↓ authenticated                               │ │
-│  │  📊 Full Intelligence Dashboard                     │ │
-│  └─────────────────────────────────────────────────────┘ │
-│                                                          │
-│  ┌──────────┐  ┌──────────────┐  ┌──────────────────┐  │
-│  │  Header   │  │  KPI Strip   │  │  Interactive Map  │  │
-│  │ (56px nav)│  │ (7 metrics)  │  │  (Leaflet+CARTO) │  │
-│  └──────────┘  └──────────────┘  └──────────────────┘  │
-│  ┌─────────────────────┐  ┌──────────────────────────┐  │
-│  │  Delivery Planner   │  │  Fleet Telemetry List    │  │
-│  │  + Route Output     │  │  + AI Alert Feed         │  │
-│  └─────────────────────┘  └──────────────────────────┘  │
-└────────────────────────┬────────────────────────────────┘
-                         │ REST API (fetch)
-┌────────────────────────▼────────────────────────────────┐
-│                  FLASK BACKEND (Python)                   │
-│  ┌─────────────────────┐  ┌──────────────────────────┐  │
-│  │   GAT-RL Logic      │  │   Gemini 1.5 Flash API   │  │
-│  │   (services/logic)  │  │   (gemini_service.py)    │  │
-│  └─────────────────────┘  └──────────────────────────┘  │
-└─────────────────────────────────────────────────────────┘
+cold-chain-wise/
+├── backend/                  # Flask API + Gemini diagnostic service
+│   ├── app.py                # Flask application entrypoint (gunicorn app:app)
+│   ├── requirements.txt      # Python dependencies
+│   └── ...                   # Diagnostic + risk-scoring service modules
+│
+├── src/                       # React + TypeScript frontend
+│   ├── components/            # UI components (Shadcn-based)
+│   ├── pages/                 # Route-level views (Dashboard, Auth, etc.)
+│   ├── lib/                   # Firebase config, API client, utilities
+│   └── ...
+│
+├── public/                    # Static assets
+├── data/                      # Simulation / seed data for demo shipments
+├── supabase/                  # Supabase config (where used for auxiliary data)
+├── aws/lambda/                # Serverless function(s) for auxiliary workloads
+│
+├── .env.example                # Environment variable template
+├── package.json                 # Frontend dependencies + scripts
+├── vite.config.ts                # Vite build configuration
+├── tailwind.config.ts             # Tailwind theme configuration
+└── README.md
 ```
+
+<br>
 
 ---
 
 ## 🚀 Getting Started
 
 ### Prerequisites
-1. **Node.js 20+** — [nodejs.org](https://nodejs.org)
-2. **Python 3.12+** — [python.org](https://python.org)
-3. **Firebase project** — [console.firebase.google.com](https://console.firebase.google.com) (enable Email/Password auth)
-4. **Gemini API key** — [aistudio.google.com](https://aistudio.google.com/app/apikey) (free tier available)
 
-### Environment Setup
+1. **Firebase** — create a project at the [Firebase Console](https://console.firebase.google.com/), enable Email/Password Auth and Realtime Database.
+2. **Gemini API Key** — get a free key from [Google AI Studio](https://aistudio.google.com/app/apikey).
+3. **Node.js** and **Python 3.12** installed locally.
 
-**Frontend** — create `.env` in project root:
+### Environment Variables
+
+Frontend `.env` (project root):
+
 ```env
 VITE_BACKEND_URL=http://localhost:5000
-VITE_FIREBASE_API_KEY=your_firebase_api_key
-VITE_FIREBASE_AUTH_DOMAIN=your_project.firebaseapp.com
-VITE_FIREBASE_PROJECT_ID=your_project_id
 ```
 
-**Backend** — create `.env` in `backend/` directory:
+Backend `.env` (`backend/` directory):
+
 ```env
 GOOGLE_API_KEY=your_gemini_api_key_here
 ```
@@ -253,77 +306,81 @@ GOOGLE_API_KEY=your_gemini_api_key_here
 ### Run Locally
 
 ```bash
-# Clone the repository
-git clone https://github.com/AnushkaJadhav01/-cold-chain-wise.git
-cd -cold-chain-wise
-
 # Install frontend dependencies
 npm install
 
-# Start both frontend (port 8080) and Python backend (port 5000) concurrently
+# Runs frontend + Python backend concurrently
 npm run dev
 ```
 
-Open [http://localhost:8080](http://localhost:8080) — the 3D landing page loads first, then login, then the full dashboard.
+`npm run dev` spins up the Flask backend on port `5000` alongside the Vite dev server via `concurrently`, as configured in `package.json`.
+
+<br>
 
 ---
 
-## ☁️ Production Deployment
+## ☁️ Deployment
 
-### GitHub Pages (Frontend — Auto-Deploy)
-Every push to `main` triggers the GitHub Actions workflow:
-1. `npm ci` → `npm run build` (Vite outputs to `dist/`)
-2. Deploys `dist/` to GitHub Pages
+<details>
+<summary><b>Backend (Render or Google Cloud Run)</b></summary>
+<br>
 
-**Live URL:** `https://anushkajadhav01.github.io/-cold-chain-wise/`
+1. Push the repository to GitHub.
+2. On [Render](https://render.com) (or Google Cloud Run), create a new **Web Service**.
+3. Set **Root Directory** to `backend`.
+4. Set **Environment** to Python 3.
+5. **Build Command:** `pip install -r requirements.txt`
+6. **Start Command:** `gunicorn app:app`
+7. Add `GOOGLE_API_KEY` to the environment variables.
 
-### Backend (Render)
-The Python Flask backend is deployed on Render:
+</details>
 
-**API URL:** `https://cold-chain-wise.onrender.com`
+<details>
+<summary><b>Frontend (Render Static Site / GitHub Pages)</b></summary>
+<br>
 
----
+1. Create a new **Static Site** on Render.
+2. Leave Root Directory blank.
+3. **Build Command:** `npm install && npm run build`
+4. **Publish Directory:** `dist`
+5. Add `VITE_BACKEND_URL` pointing at your deployed backend URL.
 
-## 🎯 Why This Project Is a Perfect Fit
+</details>
 
-This platform was built to solve a **real, billion-dollar problem in global cold chain logistics** — a $35B+ market where **40% of fruits, vegetables, and life-saving medicines are lost to spoilage** annually due to temperature excursions and inefficient routing.
-
-### Direct Problem Statement Alignment
-
-| Requirement | How Cold Chain Wise Delivers |
-|:---|:---|
-| **Real-time monitoring** | Live telemetry dashboard with sub-minute temperature, GPS, and humidity tracking for every truck |
-| **Predictive analytics** | GAT-RL engine predicts spoilage 45 minutes before thermal breach — fleet managers act, not react |
-| **Route optimization** | Multi-depot, multi-vehicle optimization using graph neural networks that find routes static solvers miss |
-| **AI-powered decisions** | Gemini 1.5 Flash generates natural-language recommendations for emergency rerouting and cargo assessment |
-| **Scalable architecture** | Production-grade stack: React + Flask + Firebase + Docker — handles 100+ vehicle fleets |
-| **User experience** | Cinematic onboarding, intuitive dashboard, real-time animations — designed for fleet managers, not developers |
-| **Measurable impact** | 37% spoilage reduction, 12.8% fuel savings, 23.5% delivery improvement — quantified and validated |
-
-### What Makes This Technically Differentiated
-
-- **Not a CRUD app** — the core AI (GAT-RL) is a custom multi-objective optimization model, not a wrapper around an existing API
-- **Not a dashboard without data** — the simulation engine generates realistic shipment telemetry with probabilistic temperature drift, hardware failure events, and traffic perturbations
-- **Not a toy project** — the architecture mirrors production SaaS: React Query for data synchronization, Firebase for auth, Gunicorn for backend concurrency, Docker for portability
-- **Designed for real users** — the UI follows Samsara/Linear/Vercel-level design principles: 4.5:1 contrast ratio, semantic color system, compressed navbar, visible card hierarchy
-
-Every design decision — from the CartoDB dark tile map showing Indian state borders, to the per-metric icon color coding, to the 800ms count-up animation — was made with a fleet manager in mind, not a hackathon judge.
+<br>
 
 ---
 
-## 👩‍💻 Author
+## 🗺️ Roadmap / Future Architecture
+
+The following are **planned, not yet implemented** — documented here to be transparent about the platform's direction rather than presented as shipped functionality.
+
+| Planned Capability | Description |
+|---|---|
+| **Conversational AI Assistant** | A natural-language interface layered on top of the existing diagnostic agent, letting operators ask direct questions about a route, shipment, or risk score instead of reading dashboard cards. |
+| **Persistent Memory Layer** | Long-term context retention across sessions, so the assistant can reference prior shipments and decisions rather than treating every query as stateless. Candidate approaches under evaluation include long-term contextual memory stores (e.g., **Recall**-style architectures) and knowledge-graph/semantic memory engines (e.g., **Cognee**-style architectures) used together — one for raw recall, one for structured relationships between entities like routes, hubs, and incidents. |
+| **Explainability Layer** | Structured, auditable reasoning traces behind each Gemini-generated recommendation, beyond the current natural-language output. |
+| **Multi-stop Route Optimization** | Extending the current single-leg risk model to full multi-stop route planning. |
+
+<br>
+
+---
+
+## 👤 Author
 
 **Anushka Jadhav**
-*Building AI systems that reduce food waste and make essential medicines reach people on time.*
+Built as an AI-powered logistics decision-intelligence solution for modern cold chain challenges.
 
-[![GitHub](https://img.shields.io/badge/GitHub-AnushkaJadhav01-1F2937?style=flat&logo=github)](https://github.com/AnushkaJadhav01)
+<br>
 
 ---
+
+## 📄 License
+
+Released under the [MIT License](LICENSE).
 
 <div align="center">
 
-*Cold Chain Wise — Where AI Meets Cold Chain Logistics — Preventing Spoilage Before It Happens*
-
-**🔗 [Live Demo](https://anushkajadhav01.github.io/-cold-chain-wise/) · [Backend API](https://cold-chain-wise.onrender.com) · [Source Code](https://github.com/AnushkaJadhav01/-cold-chain-wise)**
+**[⬆ Back to top](#-cold-chain-wise)**
 
 </div>
