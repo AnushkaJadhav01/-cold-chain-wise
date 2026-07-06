@@ -15,7 +15,6 @@
 [![Flask](https://img.shields.io/badge/Flask-Backend-000000?style=for-the-badge&logo=flask&logoColor=white)](https://flask.palletsprojects.com)
 [![License](https://img.shields.io/badge/License-MIT-yellow?style=for-the-badge)](#license)
 
-Built for **[The Hangover Part AI: Where's My Context?](https://www.wemakedevs.org/hackathons/cognee)** — a WeMakeDevs × Cognee hackathon on giving AI agents persistent memory.
 
 [Live Prototype](https://cold-chain-wise-1.onrender.com) · [Features](#-key-features) · [Architecture](#-system-architecture) · [Memory Layer](#-persistent-memory-with-cognee) · [Tech Stack](#-technology-stack) · [Getting Started](#-getting-started) · [Roadmap](#-roadmap--future-architecture)
 
