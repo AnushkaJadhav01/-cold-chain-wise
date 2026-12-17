@@ -366,6 +366,9 @@ const Index = () => {
                         optimized={optimized}
                         simulationActive={simulationActive}
                         shipments={shipments}
+                        product={config.product}
+                        targetTemp={config.temp}
+                        priority={config.priority}
                       />
 
                       {/* Loading Overlay */}
