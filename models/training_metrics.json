@@ -1,0 +1,13 @@
+{
+  "algorithm": "GAT + PPO",
+  "environment": "synthetic cold-chain graph routing",
+  "seed": 42,
+  "episodes": 2500,
+  "device": "cpu",
+  "evaluation_scenarios": 200,
+  "evaluation_success_rate": 0.98,
+  "mean_evaluation_return": 0.9895874834049494,
+  "mean_steps": 2.85,
+  "model_parameters": 25346,
+  "warning": "Synthetic prototype; not trained on real telemetry and not validated for operational deployment. Route-cost comparison is not yet available."
+}
