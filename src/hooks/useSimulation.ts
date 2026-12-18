@@ -9,6 +9,11 @@ export interface Shipment {
   risk: number;
   progress: number;
   product: string;
+  humidity?: number;
+  latitude?: number;
+  longitude?: number;
+  updated_at?: string;
+  source?: string;
 }
 
 const initialShipments: Shipment[] = [
@@ -19,55 +24,77 @@ const initialShipments: Shipment[] = [
   { id: "SH-005", from: "Hyderabad", to: "Bangalore", temp: 4, eta: "7h 20m", risk: 15, progress: 0, product: "Dairy" },
 ];
 
+const API_BASE = (import.meta.env.VITE_BACKEND_URL || "https://cold-chain-wise-1.onrender.com").replace(/\/$/, "");
+
 export const useSimulation = () => {
   const [simulationActive, setSimulationActive] = useState(false);
   const [demoMode, setDemoMode] = useState(false);
+  const [connectedMode, setConnectedMode] = useState(false);
+  const [connectionStatus, setConnectionStatus] = useState<"idle" | "connecting" | "connected" | "offline">("idle");
+  const [lastSync, setLastSync] = useState<string | null>(null);
   const [shipments, setShipments] = useState<Shipment[]>(initialShipments);
 
   const toggleSimulation = useCallback(() => {
+    setConnectedMode(false);
+    setDemoMode(true);
     setSimulationActive(prev => {
-      if (prev) {
-        // Reset on stop
-        setShipments(initialShipments);
-      }
+      if (prev) setShipments(initialShipments);
       return !prev;
     });
   }, []);
 
   const toggleDemo = useCallback(() => {
-    setDemoMode(prev => {
-      const next = !prev;
-      if (next && !simulationActive) {
-        setSimulationActive(true);
-      }
-      return next;
-    });
-  }, [simulationActive]);
+    setConnectedMode(false);
+    setDemoMode(prev => !prev);
+    setSimulationActive(prev => !prev);
+    setShipments(initialShipments);
+  }, []);
 
-  // Animate shipments
+  const toggleConnectedMode = useCallback(() => {
+    setSimulationActive(false);
+    setDemoMode(false);
+    setConnectedMode(prev => !prev);
+    setShipments([]);
+    setConnectionStatus("connecting");
+  }, []);
+
   useEffect(() => {
-    if (!simulationActive) return;
+    if (!connectedMode) return;
+    let cancelled = false;
+    const loadTelemetry = async () => {
+      try {
+        const response = await fetch(`${API_BASE}/telemetry`, { headers: { Accept: "application/json" } });
+        if (!response.ok) throw new Error(`Telemetry API returned ${response.status}`);
+        const payload = await response.json();
+        if (cancelled) return;
+        setShipments(Array.isArray(payload.shipments) ? payload.shipments : []);
+        setLastSync(payload.updated_at || new Date().toISOString());
+        setConnectionStatus("connected");
+      } catch {
+        if (!cancelled) setConnectionStatus("offline");
+      }
+    };
+    setConnectionStatus("connecting");
+    loadTelemetry();
+    const timer = window.setInterval(loadTelemetry, 10000);
+    return () => { cancelled = true; window.clearInterval(timer); };
+  }, [connectedMode]);
+
+  useEffect(() => {
+    if (!simulationActive || connectedMode) return;
     const interval = setInterval(() => {
-      setShipments(prev =>
-        prev.map(s => {
-          const newProgress = s.progress >= 1 ? 0 : s.progress + 0.02 + Math.random() * 0.01;
-          const tempFlux = (Math.random() - 0.4) * 1.5;
-          const newTemp = Math.max(1, Math.min(12, s.temp + tempFlux));
-          const newRisk = Math.max(3, Math.min(95, s.risk + (newTemp > 6 ? 3 : -1) + (Math.random() - 0.5) * 5));
-          const hours = Math.max(0, 8 - newProgress * 8);
-          const mins = Math.floor((hours % 1) * 60);
-          return {
-            ...s,
-            progress: newProgress,
-            temp: parseFloat(newTemp.toFixed(1)),
-            risk: Math.round(newRisk),
-            eta: `${Math.floor(hours)}h ${mins}m`,
-          };
-        })
-      );
+      setShipments(prev => prev.map(s => {
+        const newProgress = s.progress >= 1 ? 0 : s.progress + 0.02 + Math.random() * 0.01;
+        const tempFlux = (Math.random() - 0.4) * 1.5;
+        const newTemp = Math.max(1, Math.min(12, s.temp + tempFlux));
+        const newRisk = Math.max(3, Math.min(95, s.risk + (newTemp > 6 ? 3 : -1) + (Math.random() - 0.5) * 5));
+        const hours = Math.max(0, 8 - newProgress * 8);
+        const mins = Math.floor((hours % 1) * 60);
+        return { ...s, progress: newProgress, temp: parseFloat(newTemp.toFixed(1)), risk: Math.round(newRisk), eta: `${Math.floor(hours)}h ${mins}m` };
+      }));
     }, 1500);
     return () => clearInterval(interval);
-  }, [simulationActive]);
+  }, [simulationActive, connectedMode]);
 
-  return { simulationActive, demoMode, shipments, toggleSimulation, toggleDemo };
+  return { simulationActive, demoMode, connectedMode, connectionStatus, lastSync, shipments, toggleSimulation, toggleDemo, toggleConnectedMode };
 };
