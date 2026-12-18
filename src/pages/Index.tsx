@@ -80,7 +80,7 @@ const Index = () => {
   });
   const [optimized, setOptimized] = useState(false);
   const [optimizing, setOptimizing] = useState(false);
-  const { simulationActive, demoMode, shipments, toggleSimulation, toggleDemo } = useSimulation();
+  const { simulationActive, demoMode, connectedMode, connectionStatus, lastSync, shipments, toggleSimulation, toggleDemo, toggleConnectedMode } = useSimulation();
   const { user } = useAuth();
 
   const [activeSection, setActiveSection] = useState("overview");
