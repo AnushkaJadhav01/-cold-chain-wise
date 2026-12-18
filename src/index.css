@@ -238,3 +238,39 @@
   border: 1px solid hsl(222 30% 18%) !important;
   font-size: 11px !important;
 }
+
+/* Explicitly override Leaflet's default white popup skin after all vendor styles. */
+.leaflet-container .leaflet-popup .leaflet-popup-content-wrapper {
+  background-color: #0b1728 !important;
+  color: #f8fafc !important;
+  border: 1px solid #29445f !important;
+  border-radius: 12px !important;
+  box-shadow: 0 12px 34px rgba(0, 0, 0, 0.48) !important;
+}
+.leaflet-container .leaflet-popup .leaflet-popup-content {
+  color: #f8fafc !important;
+  min-width: 250px;
+  max-width: 320px;
+  line-height: 1.55 !important;
+  margin: 0 !important;
+}
+.leaflet-container .leaflet-popup .leaflet-popup-content strong,
+.leaflet-container .leaflet-popup .leaflet-popup-content .font-medium,
+.leaflet-container .leaflet-popup .leaflet-popup-content .text-foreground {
+  color: #f8fafc !important;
+}
+.leaflet-container .leaflet-popup .leaflet-popup-content .text-muted-foreground {
+  color: #b8c7d9 !important;
+}
+.leaflet-container .leaflet-popup .leaflet-popup-tip {
+  background-color: #0b1728 !important;
+}
+.leaflet-container .leaflet-popup .leaflet-popup-close-button {
+  color: #dbeafe !important;
+}
+@media (max-width: 640px) {
+  .leaflet-container .leaflet-popup .leaflet-popup-content {
+    min-width: 210px;
+    max-width: 260px;
+  }
+}
