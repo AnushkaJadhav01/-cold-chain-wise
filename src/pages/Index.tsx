@@ -365,6 +365,7 @@ const Index = () => {
                         cities={config.deliveries}
                         optimized={optimized}
                         simulationActive={simulationActive}
+                        connectedMode={connectedMode}
                         shipments={shipments}
                         product={config.product}
                         targetTemp={config.temp}
