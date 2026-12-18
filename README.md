@@ -473,6 +473,32 @@ The following are **planned, not yet implemented** — documented here to be tra
 
 ---
 
+## 🧠 GAT-PPO Routing Prototype (Experimental)
+
+The repository includes a trained Graph Attention Network (GAT) actor-critic
+checkpoint optimized with Proximal Policy Optimization (PPO). The training
+notebook uses synthetic 10-node graph scenarios and exports the checkpoint
+loaded by the Flask inference service.
+
+- **Checkpoint:** `backend/models/gat_ppo_coldchain.pt`
+- **Inference status:** `GET /gat-ppo/status`
+- **Next-hop API:** `POST /gat-ppo/next-hop`
+- **Input:** 10 graph nodes with normalized coordinates, risk, and cold-hub
+  features, plus undirected graph edges and current/goal node indices.
+- **Recorded notebook evaluation:** 98% success over 200 unseen synthetic
+  scenarios; mean episode return approximately 0.9896; mean episode length
+  2.85 steps.
+
+These metrics describe the notebook's synthetic evaluation only. They do not
+establish real-world shipment performance or superiority over Dijkstra or
+another routing baseline. The current inference API accepts prepared 10-node
+graphs; it is not yet wired to convert live telemetry or GPS routes into model
+inputs. Treat this as an experimental research prototype, not an operational
+dispatch recommendation. See [the GAT-PPO integration notes](docs/GAT_PPO_INTEGRATION.md)
+for the API contract and limitations.
+
+<br>
+
 ## 👤 Author
 
 **Anushka Jadhav**
