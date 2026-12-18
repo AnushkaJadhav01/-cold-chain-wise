@@ -195,6 +195,43 @@
   border-color: hsl(222 30% 18%) !important;
 }
 .leaflet-popup-close-button { color: hsl(215 20% 65%) !important; }
+
+/* High-contrast, readable Leaflet popups (including truck telemetry cards). */
+.leaflet-popup-content-wrapper {
+  color: hsl(210 40% 98%) !important;
+}
+.leaflet-popup-content {
+  color: hsl(210 40% 98%) !important;
+  width: auto !important;
+  min-width: 240px;
+  max-width: 320px;
+  line-height: 1.55 !important;
+  font-size: 13px !important;
+}
+.leaflet-popup-content .text-foreground,
+.leaflet-popup-content strong,
+.leaflet-popup-content .font-medium {
+  color: hsl(210 40% 98%) !important;
+}
+.leaflet-popup-content .text-muted-foreground {
+  color: hsl(215 20% 72%) !important;
+}
+.leaflet-popup-content .text-xs {
+  font-size: 12px !important;
+}
+.leaflet-popup-content .text-sm {
+  font-size: 14px !important;
+}
+.leaflet-popup-content .space-y-1\.5 > :not([hidden]) ~ :not([hidden]) {
+  margin-top: 0.55rem !important;
+}
+.leaflet-popup-content .min-w-0 {
+  min-width: 0;
+}
+@media (max-width: 640px) {
+  .leaflet-popup-content { min-width: 210px; max-width: 260px; }
+}
+
 .leaflet-tooltip {
   background: hsl(222 47% 9%) !important;
   color: hsl(210 40% 96%) !important;
