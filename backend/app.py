@@ -1,3 +1,4 @@
+import os
 from flask import Flask, request, jsonify
 from flask_cors import CORS
 try:
@@ -79,6 +80,9 @@ def telemetry():
     from datetime import datetime, timezone
 
     if request.method == 'POST':
+        expected_key = os.environ.get('TELEMETRY_API_KEY')
+        if expected_key and request.headers.get('X-API-Key') != expected_key:
+            return jsonify({'error': 'Unauthorized telemetry ingestion'}), 401
         payload = request.get_json(silent=True) or {}
         required = ('id', 'from', 'to', 'temp', 'product')
         missing = [key for key in required if key not in payload]
