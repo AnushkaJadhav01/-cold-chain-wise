@@ -237,7 +237,7 @@ const Row = ({ label, children }: { label: string; children: React.ReactNode }) 
 );
 
 const TruckPopup = (p: TruckPopupProps) => (
-  <div className="p-3 min-w-[210px] text-xs text-foreground" style={{ fontFamily: "Inter, sans-serif" }}>
+  <div className="p-3 min-w-[250px] text-sm text-foreground" style={{ fontFamily: "Inter, sans-serif" }}>
     <div className="flex items-center justify-between mb-2">
       <strong className="text-sm">🚚 {p.id}</strong>
       <span className="px-1.5 py-0.5 rounded text-[10px] font-semibold" style={{ background: `${p.color}26`, color: p.color }}>
@@ -350,13 +350,13 @@ const InteractiveMap = ({
   const totalKm = routes.reduce((s, r) => s + r.km, 0);
 
   return (
-    <div className="card-premium p-5 h-full relative overflow-hidden flex flex-col">
+    <div className="card-premium p-5 min-h-[620px] h-full relative overflow-hidden flex flex-col">
       <div className="flex items-center justify-between mb-4 gap-3 flex-wrap">
         <div className="flex items-center gap-2 min-w-0">
           <MapIcon className="w-5 h-5 text-primary shrink-0" />
           <div className="min-w-0">
             <h2 className="text-lg font-semibold text-foreground leading-tight">AI Logistics Map</h2>
-            <p className="text-[11px] text-muted-foreground truncate">
+            <p className="text-xs text-muted-foreground whitespace-normal leading-relaxed">
               {depot} → {stops.length} stop{stops.length === 1 ? "" : "s"} · {product} · {targetTemp}°C · {priority}
               {routes.length > 0 && ` · ~${Math.round(totalKm).toLocaleString()} km`}
             </p>
@@ -379,7 +379,7 @@ const InteractiveMap = ({
       </div>
 
       {/* `isolate` keeps Leaflet's high z-indexes inside the map so it never overlaps the sidebar, header or loading overlay. */}
-      <div className="relative isolate flex-1 min-h-[420px] rounded-lg overflow-hidden border border-border">
+      <div className="relative isolate flex-1 min-h-[500px] rounded-lg overflow-hidden border border-border">
         <MapContainer
           center={INDIA_CENTER}
           zoom={5}
@@ -388,9 +388,9 @@ const InteractiveMap = ({
           style={{ position: "absolute", inset: 0, height: "100%", width: "100%" }}
         >
           <TileLayer
-            url="https://tile.openstreetmap.org/{z}/{x}/{y}.png"
+            url="https://server.arcgisonline.com/ArcGIS/rest/services/World_Street_Map/MapServer/tile/{z}/{y}/{x}"
             maxZoom={19}
-            attribution='&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors'
+            attribution='Tiles &copy; <a href="https://www.esri.com/">Esri</a> — Sources: Esri, HERE, Garmin, USGS, Intermap, and the GIS User Community'
           />
           <ResizeHandler />
           <FitToSelection points={framePoints} />
@@ -429,7 +429,7 @@ const InteractiveMap = ({
           {/* Depot */}
           <Marker position={depotCoord} icon={depotIcon()} zIndexOffset={500}>
             <Popup>
-              <div className="p-3 min-w-[190px] text-xs text-foreground">
+              <div className="p-3 min-w-[230px] text-sm text-foreground">
                 <strong className="text-sm">🏭 {depot} Depot</strong>
                 <p className="text-muted-foreground mt-1">Primary distribution hub</p>
                 <div className="mt-2 space-y-1">
@@ -449,7 +449,7 @@ const InteractiveMap = ({
             return (
               <Marker key={city} position={cityCoords[city]} icon={stopIcon(idx + 1)} zIndexOffset={300}>
                 <Popup>
-                  <div className="p-3 min-w-[180px] text-xs text-foreground">
+                  <div className="p-3 min-w-[230px] text-sm text-foreground">
                     <strong className="text-sm">📦 {city}</strong>
                     <p className="text-muted-foreground mt-1">
                       Delivery node · stop {idx + 1} of {stopOrder.length}
