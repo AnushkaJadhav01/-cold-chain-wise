@@ -3,3 +3,4 @@ flask-cors
 google-generativeai
 python-dotenv
 gunicorn
+torch>=2.2.0
