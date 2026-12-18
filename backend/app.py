@@ -134,6 +134,60 @@ def delete_telemetry(shipment_id):
     del telemetry_store[shipment_id]
     return jsonify({'status': 'deleted', 'id': shipment_id})
 
+
+# Optional GAT-PPO inference service. The API remains available when the checkpoint
+# is absent; /gat-ppo/next-hop then returns HTTP 503 with setup instructions.
+try:
+    from backend.gat_ppo_service import GATPPOService
+except Exception:
+    try:
+        from gat_ppo_service import GATPPOService
+    except Exception:
+        GATPPOService = None
+
+gat_ppo_service = GATPPOService() if GATPPOService else None
+
+@app.route('/gat-ppo/status', methods=['GET'])
+def gat_ppo_status():
+    available = bool(gat_ppo_service and gat_ppo_service.available)
+    return jsonify({
+        "available": available,
+        "algorithm": "GAT + PPO",
+        "scope": "10-node synthetic graph prototype",
+        "message": "Checkpoint loaded" if available else (
+            gat_ppo_service.load_error if gat_ppo_service else "PyTorch inference service could not be imported"
+        )
+    }), (200 if available else 503)
+
+
+@app.route('/gat-ppo/next-hop', methods=['POST'])
+def gat_ppo_next_hop():
+    if not gat_ppo_service or not gat_ppo_service.available:
+        return jsonify({
+            "error": "GAT-PPO checkpoint is not installed on this backend.",
+            "status_endpoint": "/gat-ppo/status",
+            "expected_checkpoint": "backend/models/gat_ppo_coldchain.pt"
+        }), 503
+    payload = request.get_json(silent=True) or {}
+    required = ("node_features", "edges", "current_node", "goal_node")
+    missing = [key for key in required if key not in payload]
+    if missing:
+        return jsonify({"error": "Missing required fields", "fields": missing}), 400
+    try:
+        result = gat_ppo_service.predict_next_hop(
+            node_features=payload["node_features"],
+            edges=payload["edges"],
+            current_node=payload["current_node"],
+            goal_node=payload["goal_node"],
+            visited_nodes=payload.get("visited_nodes", [])
+        )
+        return jsonify(result)
+    except (TypeError, ValueError) as exc:
+        return jsonify({"error": str(exc)}), 400
+    except Exception as exc:
+        return jsonify({"error": "GAT-PPO inference failed", "details": str(exc)}), 500
+
+
 @app.route('/health', methods=['GET'])
 def health_check():
     return jsonify({"status": "ok", "service": "GAT-RL Backend"})
@@ -143,7 +197,7 @@ def index():
     return jsonify({
         "message": "Cold-Chain-Wise Backend is running!",
         "status": "online",
-        "endpoints": ["/gemini-explain", "/health"]
+        "endpoints": ["/gemini-explain", "/telemetry", "/gat-ppo/status", "/gat-ppo/next-hop", "/health"]
     })
 
 if __name__ == "__main__":
