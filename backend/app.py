@@ -69,6 +69,67 @@ def gemini_explain():
 
     return jsonify({"result": result_out})
 
+
+# In-memory telemetry registry for device/gateway ingestion.
+# This is a lightweight prototype store; use a persistent database for production.
+telemetry_store = {}
+
+@app.route('/telemetry', methods=['GET', 'POST'])
+def telemetry():
+    from datetime import datetime, timezone
+
+    if request.method == 'POST':
+        payload = request.get_json(silent=True) or {}
+        required = ('id', 'from', 'to', 'temp', 'product')
+        missing = [key for key in required if key not in payload]
+        if missing:
+            return jsonify({'error': 'Missing required fields', 'fields': missing}), 400
+
+        try:
+            temp = float(payload['temp'])
+            risk = float(payload.get('risk', 0))
+            progress = float(payload.get('progress', 0))
+            humidity = float(payload['humidity']) if payload.get('humidity') is not None else None
+            latitude = float(payload['latitude']) if payload.get('latitude') is not None else None
+            longitude = float(payload['longitude']) if payload.get('longitude') is not None else None
+        except (TypeError, ValueError):
+            return jsonify({'error': 'Telemetry numeric fields must be valid numbers'}), 400
+
+        if not 0 <= progress <= 1 or not 0 <= risk <= 100:
+            return jsonify({'error': 'progress must be 0..1 and risk must be 0..100'}), 400
+        if (latitude is None) != (longitude is None):
+            return jsonify({'error': 'latitude and longitude must be supplied together'}), 400
+        if latitude is not None and not (-90 <= latitude <= 90 and -180 <= longitude <= 180):
+            return jsonify({'error': 'Invalid GPS coordinates'}), 400
+
+        record = {
+            'id': str(payload['id']), 'from': str(payload['from']), 'to': str(payload['to']),
+            'temp': temp, 'eta': str(payload.get('eta', 'Not provided')),
+            'risk': risk, 'progress': progress, 'product': str(payload['product']),
+            'humidity': humidity, 'latitude': latitude, 'longitude': longitude,
+            'priority': str(payload.get('priority', 'Standard')),
+            'source': str(payload.get('source', 'device-gateway')),
+            'updated_at': datetime.now(timezone.utc).isoformat()
+        }
+        telemetry_store[record['id']] = record
+        return jsonify({'status': 'accepted', 'shipment': record}), 201
+
+    records = sorted(telemetry_store.values(), key=lambda item: item['updated_at'], reverse=True)
+    return jsonify({
+        'status': 'ok',
+        'source': 'backend-telemetry-registry',
+        'count': len(records),
+        'shipments': records,
+        'updated_at': datetime.now(timezone.utc).isoformat()
+    })
+
+@app.route('/telemetry/<shipment_id>', methods=['DELETE'])
+def delete_telemetry(shipment_id):
+    if shipment_id not in telemetry_store:
+        return jsonify({'error': 'Shipment not found'}), 404
+    del telemetry_store[shipment_id]
+    return jsonify({'status': 'deleted', 'id': shipment_id})
+
 @app.route('/health', methods=['GET'])
 def health_check():
     return jsonify({"status": "ok", "service": "GAT-RL Backend"})
