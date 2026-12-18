@@ -415,7 +415,47 @@ npm run dev
 
 ---
 
-## 🗺️ Roadmap / Future Architecture
+
+## 📡 Backend Telemetry API
+
+The dashboard includes a **Connected Mode** that polls the Flask `/telemetry` endpoint every 10 seconds. The endpoint is an ingestion interface for a vehicle gateway or sensor service; it does not create real GPS or sensor readings by itself.
+
+### Read telemetry
+
+```http
+GET /telemetry
+```
+
+Returns the latest in-memory record for each shipment. The registry is prototype storage and is cleared when the Render service restarts or redeploys.
+
+### Submit a device reading
+
+```bash
+curl -X POST https://cold-chain-wise-1.onrender.com/telemetry \
+  -H "Content-Type: application/json" \
+  -d '{
+    "id": "TRUCK-001",
+    "from": "Nashik",
+    "to": "Mumbai",
+    "temp": 4.2,
+    "humidity": 68,
+    "risk": 12,
+    "progress": 0.35,
+    "product": "Dairy",
+    "eta": "1h 40m",
+    "latitude": 19.45,
+    "longitude": 73.12,
+    "priority": "Standard"
+  }'
+```
+
+Required fields: `id`, `from`, `to`, `temp`, and `product`. GPS markers appear only when both `latitude` and `longitude` are supplied. Without GPS coordinates, the shipment remains in the connected telemetry list/API response but is not assigned an invented map position.
+
+Optional fields include `humidity`, `risk` (0–100), `progress` (0–1), `eta`, and `priority`. The API timestamps each accepted reading. Configure `TELEMETRY_API_KEY` on the backend to require the same value in the `X-API-Key` header for POST ingestion requests.
+
+**Important:** Connected Mode shows data received by the backend. It is not a live fleet feed until a real device, GPS tracker, or gateway posts readings. For production, replace the in-memory registry with persistent storage (for example, PostgreSQL or Firebase) and use authenticated ingestion.
+
+\n## 🗺️ Roadmap / Future Architecture
 
 The following are **planned, not yet implemented** — documented here to be transparent about the platform's direction rather than presented as shipped functionality.
 
