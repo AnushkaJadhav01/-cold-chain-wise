@@ -175,3 +175,29 @@
     margin: 0 !important;
   }
 }
+
+/* Map: depot pulse + dark-theme Leaflet controls/attribution */
+@keyframes ccw-pulse {
+  0%   { box-shadow: 0 0 0 0 hsl(187 85% 53% / 0.55), 0 0 16px hsl(187 85% 53%); }
+  70%  { box-shadow: 0 0 0 16px hsl(187 85% 53% / 0), 0 0 16px hsl(187 85% 53%); }
+  100% { box-shadow: 0 0 0 0 hsl(187 85% 53% / 0), 0 0 16px hsl(187 85% 53%); }
+}
+.ccw-pulse { animation: ccw-pulse 2s ease-out infinite; }
+.leaflet-control-attribution {
+  background: hsl(222 47% 9% / 0.8) !important;
+  color: hsl(215 20% 65%) !important;
+  font-size: 10px !important;
+}
+.leaflet-control-attribution a { color: hsl(187 85% 53%) !important; }
+.leaflet-bar a, .leaflet-bar a:hover {
+  background: hsl(222 47% 9%) !important;
+  color: hsl(210 40% 96%) !important;
+  border-color: hsl(222 30% 18%) !important;
+}
+.leaflet-popup-close-button { color: hsl(215 20% 65%) !important; }
+.leaflet-tooltip {
+  background: hsl(222 47% 9%) !important;
+  color: hsl(210 40% 96%) !important;
+  border: 1px solid hsl(222 30% 18%) !important;
+  font-size: 11px !important;
+}
