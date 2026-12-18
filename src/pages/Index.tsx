@@ -313,8 +313,13 @@ const Index = () => {
                   <SimulationController
                     active={simulationActive}
                     demoMode={demoMode}
+                    connectedMode={connectedMode}
+                    connectionStatus={connectionStatus}
+                    lastSync={lastSync}
+                    shipmentCount={shipments.length}
                     onToggleSimulation={toggleSimulation}
                     onToggleDemo={toggleDemo}
+                    onToggleConnected={toggleConnectedMode}
                   />
                 </motion.div>
               </div>
