@@ -8,12 +8,13 @@ interface Props {
   connectedMode: boolean;
   connectionStatus: "idle" | "connecting" | "connected" | "offline";
   lastSync: string | null;
+  shipmentCount: number;
   onToggleSimulation: () => void;
   onToggleDemo: () => void;
   onToggleConnected: () => void;
 }
 
-const SimulationController = ({ active, demoMode, connectedMode, connectionStatus, lastSync, onToggleSimulation, onToggleDemo, onToggleConnected }: Props) => (
+const SimulationController = ({ active, demoMode, connectedMode, connectionStatus, lastSync, shipmentCount, onToggleSimulation, onToggleDemo, onToggleConnected }: Props) => (
   <motion.div initial={{ opacity: 0, y: -10 }} animate={{ opacity: 1, y: 0 }} className="flex items-center gap-3 flex-wrap justify-center">
     <motion.div whileHover={{ scale: 1.03 }} whileTap={{ scale: 0.97 }}>
       <Button onClick={onToggleSimulation} size="lg" className={`font-bold text-sm px-6 py-3 transition-all duration-300 ${active ? "bg-destructive hover:bg-destructive/90 text-destructive-foreground glow-destructive" : "bg-primary hover:bg-primary/90 text-primary-foreground glow-primary-strong"}`}>
@@ -29,7 +30,7 @@ const SimulationController = ({ active, demoMode, connectedMode, connectionStatu
       <Wifi className="w-3.5 h-3.5" /> {connectedMode ? "Connected Mode ON" : "Connect Backend"}
     </button>
     {connectedMode && <span className={`text-xs font-medium ${connectionStatus === "connected" ? "text-success" : connectionStatus === "offline" ? "text-destructive" : "text-warning"}`}>
-      ● {connectionStatus === "connected" ? `Backend connected · ${lastSync ? new Date(lastSync).toLocaleTimeString() : "syncing"}` : connectionStatus === "offline" ? "Backend unavailable" : "Connecting…"}
+      ● {connectionStatus === "connected" ? `API online · ${shipmentCount} device shipment${shipmentCount === 1 ? "" : "s"} · ${lastSync ? new Date(lastSync).toLocaleTimeString() : "syncing"}` : connectionStatus === "offline" ? "Backend unavailable" : "Connecting…"}
     </span>}
     {active && <span className="flex items-center gap-2 text-xs text-success font-medium"><span className="w-2 h-2 rounded-full bg-success animate-pulse" /> Simulation Running</span>}
   </motion.div>
