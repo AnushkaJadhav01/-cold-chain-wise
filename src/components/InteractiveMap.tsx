@@ -31,11 +31,11 @@ const cityCoords: Record<string, LatLng> = {
 
 interface Shipment {
   id: string; from: string; to: string; temp: number; eta: string;
-  risk: number; progress: number; product: string;
+  risk: number; progress: number; product: string; latitude?: number; longitude?: number; humidity?: number; updated_at?: string; source?: string;
 }
 
 interface InteractiveMapProps {
-  depot: string; cities: string[]; optimized: boolean; simulationActive: boolean;
+  depot: string; cities: string[]; optimized: boolean; simulationActive: boolean; connectedMode?: boolean;
   shipments: Shipment[]; product: string; targetTemp: number; priority: string;
 }
 
@@ -333,7 +333,7 @@ const fleetPriority = (risk: number) => (risk >= 50 ? "Critical" : risk >= 25 ? 
 /* ─────────────────────────── component ─────────────────────────── */
 
 const InteractiveMap = ({
-  depot, cities, optimized, simulationActive, shipments, product, targetTemp, priority,
+  depot, cities, optimized, simulationActive, connectedMode = false, shipments, product, targetTemp, priority,
 }: InteractiveMapProps) => {
   const depotCoord = cityCoords[depot] ?? cityCoords.Mumbai;
   const citiesKey = cities.join("|");
@@ -465,26 +465,35 @@ const InteractiveMap = ({
             );
           })}
 
-          {/* Fleet trucks (only while the simulation is running, as before) */}
-          {simulationActive &&
-            shipments.map(s => {
-              const from = cityCoords[s.from];
-              const to = cityCoords[s.to];
-              if (!from || !to) return null;
-              const pos = pointAlong([from, to], s.progress);
-              const color = statusColor(s.temp, FLEET_SAFE_LIMIT);
-              return (
-                <Marker key={`fleet-truck-${s.id}`} position={pos} icon={truckIcon(color)}>
-                  <Popup>
-                    <TruckPopup
-                      id={s.id} origin={s.from} destination={s.to} product={s.product}
-                      temp={s.temp} target={`≤ ${FLEET_SAFE_LIMIT}°C`} eta={s.eta} risk={s.risk}
-                      progress={s.progress} priority={fleetPriority(s.risk)} color={color}
-                    />
-                  </Popup>
-                </Marker>
-              );
-            })}
+          {/* Demo trucks animate between known city coordinates; connected trucks require GPS coordinates from telemetry. */}
+          {(simulationActive || connectedMode) && shipments.map(s => {
+            const from = cityCoords[s.from];
+            const to = cityCoords[s.to];
+            const hasGps = Number.isFinite(s.latitude) && Number.isFinite(s.longitude);
+            const pos: LatLng | null = connectedMode
+              ? (hasGps ? [s.latitude as number, s.longitude as number] : null)
+              : (from && to ? pointAlong([from, to], s.progress) : null);
+            if (!pos) return null;
+            const color = statusColor(s.temp, FLEET_SAFE_LIMIT);
+            return (
+              <Marker key={`fleet-truck-${s.id}`} position={pos} icon={truckIcon(color)}>
+                <Popup>
+                  <TruckPopup
+                    id={s.id} origin={s.from} destination={s.to} product={s.product}
+                    temp={s.temp} target={`≤ ${FLEET_SAFE_LIMIT}°C`} eta={s.eta} risk={s.risk}
+                    progress={s.progress} priority={s.priority || fleetPriority(s.risk)} color={color}
+                  />
+                  {connectedMode && (
+                    <div className="px-3 pb-2 text-[11px] text-muted-foreground">
+                      <div>Source: {s.source || "Backend telemetry"}</div>
+                      {s.humidity != null && <div>Humidity: {s.humidity}%</div>}
+                      <div>Updated: {s.updated_at ? new Date(s.updated_at).toLocaleString() : "Timestamp unavailable"}</div>
+                    </div>
+                  )}
+                </Popup>
+              </Marker>
+            );
+          })}
 
           {/* Planned trucks (parked at the depot until the simulation starts) */}
           <PlannedTrucks
