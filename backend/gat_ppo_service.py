@@ -76,8 +76,10 @@ class GATPPOService:
             self.load_error = f"Checkpoint not found: {self.checkpoint_path}"
             return
         try:
+            # The training artifact contains only tensors and basic Python values.
+            # weights_only=True avoids unpickling arbitrary checkpoint objects.
             payload = torch.load(
-                self.checkpoint_path, map_location="cpu", weights_only=False
+                self.checkpoint_path, map_location="cpu", weights_only=True
             )
             config = payload.get("model_config", {})
             self.model = GATActorCritic(
@@ -111,20 +113,23 @@ class GATPPOService:
         if (x[:, 2:] < 0).any() or (x[:, 2:] > 1).any():
             raise ValueError("Risk and cold_hub features must be between 0 and 1.")
 
-        adj = torch.eye(n, dtype=torch.float32)
+        # Keep graph connectivity separate from GAT self-loops. Self-loops help
+        # attention aggregation but must never be treated as valid route actions.
+        edge_adj = torch.zeros((n, n), dtype=torch.float32)
         for edge in edges:
             if not isinstance(edge, (list, tuple)) or len(edge) != 2:
                 raise ValueError("Each edge must be a pair [from, to].")
             a, b = int(edge[0]), int(edge[1])
             if a == b or not (0 <= a < n and 0 <= b < n):
                 raise ValueError("Edges must connect two different valid node indices.")
-            adj[a, b] = adj[b, a] = 1.0
+            edge_adj[a, b] = edge_adj[b, a] = 1.0
+        adj = edge_adj + torch.eye(n, dtype=torch.float32)
 
         visited = {int(v) for v in (visited_nodes or [])}
         if any(v < 0 or v >= n for v in visited):
             raise ValueError("visited_nodes contains an invalid node index.")
         visited.add(current)
-        neighbours = torch.where(adj[current] > 0)[0].tolist()
+        neighbours = torch.where(edge_adj[current] > 0)[0].tolist()
         valid = [j for j in neighbours if j not in visited or j == goal]
         if not valid:
             valid = neighbours
