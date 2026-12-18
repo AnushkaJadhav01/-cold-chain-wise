@@ -1,46 +1,53 @@
-# GAT-PPO inference API
+# GAT-PPO inference prototype
 
-## Checkpoint
-Put the actual trained checkpoint at `backend/models/gat_ppo_coldchain.pt`.
-Do not create a placeholder checkpoint. Configure `GAT_PPO_CHECKPOINT` if storing
-the model elsewhere. The service loads weights on CPU at backend startup.
+## What is implemented
 
-## Check status
-`GET /gat-ppo/status`
+ColdChainWise contains an experimental Graph Attention Network (GAT) actor-critic
+with a Proximal Policy Optimization (PPO)-trained policy. The training notebook
+creates synthetic 10-node graph scenarios, trains the model, evaluates it on
+unseen synthetic scenarios, and saves a PyTorch checkpoint.
 
-Returns whether the checkpoint loaded. HTTP 503 means the checkpoint or PyTorch
-runtime is unavailable.
+The trained checkpoint is committed at
+`backend/models/gat_ppo_coldchain.pt`. The Flask service loads it on startup
+and exposes the following endpoints:
 
-## Request one next-hop decision
-`POST /gat-ppo/next-hop` with JSON:
+- `GET /gat-ppo/status` — reports whether the checkpoint loaded.
+- `POST /gat-ppo/next-hop` — returns a model-selected next node and action
+  probabilities for one state.
 
-```json
-{
-  "node_features": [
-    [0.10, 0.20, 0.35, 0.0],
-    [0.20, 0.35, 0.40, 1.0],
-    [0.35, 0.40, 0.25, 0.0],
-    [0.45, 0.55, 0.60, 0.0],
-    [0.55, 0.60, 0.30, 1.0],
-    [0.65, 0.70, 0.50, 0.0],
-    [0.75, 0.80, 0.20, 0.0],
-    [0.85, 0.75, 0.45, 1.0],
-    [0.90, 0.90, 0.30, 0.0],
-    [0.95, 0.95, 0.15, 0.0]
-  ],
-  "edges": [[0,1],[1,2],[2,3],[3,4],[4,5],[5,6],[6,7],[7,8],[8,9]],
-  "current_node": 0,
-  "goal_node": 9,
-  "visited_nodes": [0]
-}
-```
+## Input contract
 
-Node feature order must be `[x_normalized, y_normalized, risk_0_to_1, cold_hub_0_or_1]`.
-This first checkpoint supports exactly 10 nodes. Edges are undirected pairs of node
-indices. Call the endpoint again after each hop, passing the updated current node and
-visited-node list, until the goal is reached.
+The inference endpoint expects JSON with:
 
-**Scope limitation:** this is an experimental policy trained on synthetic graphs.
-It does not yet accept raw GPS/telemetry shipments, calculate route cost, or establish
-that it outperforms Dijkstra or the existing heuristic. Do not use it for operational
-dispatch without further validation.
+- `node_features`: exactly 10 rows, each with
+  `[x_normalized, y_normalized, risk_0_to_1, cold_hub_0_or_1]`.
+- `edges`: undirected pairs of node indices, e.g. `[[0,1],[1,2]]`.
+- `current_node`: current node index.
+- `goal_node`: destination node index.
+- `visited_nodes`: optional list of already visited node indices.
+
+Coordinates, risk and cold-hub features must be in the range 0..1. The model
+returns one next-hop choice; call it again with the updated current node and
+visited-node list to obtain a subsequent decision.
+
+## Deploy and verify
+
+The backend dependency list includes PyTorch. The deployed service must be
+rebuilt/restarted after the checkpoint and backend changes are on the deployment
+branch. Check `GET /gat-ppo/status` after deployment. A 503 response means the
+model service could not load the checkpoint or its runtime dependency.
+
+## Experimental results and limitations
+
+The notebook's recorded evaluation reports a 98% success rate over 200 unseen
+synthetic scenarios, with a mean episode return of approximately 0.9896 and a
+mean of 2.85 steps. These are results from the notebook's synthetic environment,
+not from real shipment data.
+
+This prototype does not yet demonstrate lower route cost, lower spoilage, or
+better performance than Dijkstra or another baseline. The live dashboard's
+telemetry and heuristic risk features are not automatically routed through this
+model. The endpoint currently accepts a prepared 10-node graph only. Treat the
+model as an experimental decision-policy prototype, not an operational dispatch
+system, until real-data validation, baseline comparisons, and end-to-end UI
+integration are completed.
